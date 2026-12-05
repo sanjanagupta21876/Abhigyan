@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { NAV_LINKS, PILLARS, SITE_CONFIG } from "@/data/abhigyanData";
+import { AbhigyanLogo } from "@/components/ui/AbhigyanLogo";
 
 interface FooterProps {
   onSelectPillar?: (pillarId: string) => void;
@@ -12,14 +12,12 @@ export function Footer({ onSelectPillar }: FooterProps) {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Summary */}
           <div className="lg:col-span-4">
-            <a href="#home" className="inline-block">
-              <Image
-                src="/images/brand/abhigyan-logo-white.png"
-                alt="ABHIGYAN – Learning & Leadership"
-                width={130}
-                height={80}
-                className="h-14 w-auto"
-              />
+            <a
+              href="#home"
+              className="inline-block"
+              aria-label="ABHIGYAN – Learning & Leadership Home"
+            >
+              <AbhigyanLogo variant="light" />
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {SITE_CONFIG.heroTagline} A corporate training initiative by{" "}
@@ -87,9 +85,9 @@ export function Footer({ onSelectPillar }: FooterProps) {
                         onSelectPillar(pillar.id);
                       }
                     }}
-                    className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                    className="inline-flex items-baseline gap-2.5 transition-colors hover:text-white"
                   >
-                    <span className="font-mono text-xs text-[#F09A35]">
+                    <span className="shrink-0 font-mono text-xs text-[#F09A35]">
                       {pillar.number}
                     </span>
                     <span>

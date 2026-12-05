@@ -36,7 +36,7 @@ export function DomainsSection({ onEnquireInterest }: DomainsSectionProps) {
   return (
     <section
       id="industries"
-      className="border-y border-[#D8E7F8] bg-[#F4F8FE] py-20 sm:py-24"
+      className="border-y border-[#D8E7F8] bg-[#F4F8FE] py-18 sm:py-22"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -84,86 +84,79 @@ export function DomainsSection({ onEnquireInterest }: DomainsSectionProps) {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid gap-7 lg:grid-cols-2">
           {visibleDomains.map((domain) => (
             <Reveal
               key={domain.id}
-              className="flex flex-col justify-between rounded-3xl border border-[#D4E3F5] bg-white p-6 shadow-xs transition-shadow hover:shadow-md sm:p-8"
+              className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#D4E3F5] bg-white shadow-xs transition-shadow hover:shadow-md"
             >
               <div>
-                {/* Domain Card Header */}
-                <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#C9DDF4] border-b-2 border-b-[#F09A35] bg-[#E5F1FF] p-5 sm:flex-row sm:items-center">
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9DDF4] bg-white text-[#F09A35]">
-                      <IconMap name={domain.icon} className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-display text-lg font-extrabold text-[#F09A35]">
-                          {domain.number}
+                {/* Editorial Card Top Bar */}
+                <div className="border-b border-slate-100 bg-gradient-to-r from-[#F7FAFF] to-white px-6 py-6 sm:px-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5F1FF] text-[#F09A35]">
+                        <IconMap name={domain.icon} className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D88420]">
+                          Domain {domain.number} · {domain.category}
                         </span>
-                        <h3 className="font-display text-xl font-extrabold text-[#2469B5]">
+                        <h3 className="mt-0.5 font-display text-xl font-extrabold text-[#2469B5]">
                           {domain.name}
                         </h3>
                       </div>
-                      <p className="text-xs font-semibold text-[#D88420]">
-                        {domain.category}
-                      </p>
                     </div>
                   </div>
 
-                  <p className="max-w-[230px] text-xs italic leading-relaxed text-slate-700 sm:text-right">
+                  <p className="mt-3 text-sm italic text-slate-500">
                     {domain.tagline}
                   </p>
+
+                  <div className="mt-4 flex items-center gap-2.5">
+                    <span
+                      className="h-4 w-[3px] shrink-0 rounded-full bg-[#F09A35]"
+                      aria-hidden="true"
+                    />
+                    <p className="font-display text-sm font-bold text-[#0F2744] sm:text-base">
+                      {domain.leadStatement}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Lead Statement */}
-                <div className="mt-5 flex items-center gap-2.5">
-                  <span
-                    className="h-5 w-[3px] shrink-0 rounded-full bg-[#F09A35]"
-                    aria-hidden="true"
-                  />
-                  <p className="font-display text-base font-bold text-[#1A4E8A]">
-                    {domain.leadStatement}
-                  </p>
-                </div>
-
-                {/* Three Programmes */}
-                <div className="mt-5 space-y-3">
+                {/* Three Programmes with Uniform Metadata Layout */}
+                <div className="divide-y divide-slate-100 px-6 sm:px-7">
                   {domain.programmes.map((prog) => (
-                    <div
-                      key={prog.number}
-                      className="rounded-xl border border-[#E2ECF8] bg-[#FAFBFD] p-4 transition-colors hover:border-[#2469B5]/35 hover:bg-white"
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="flex items-baseline gap-2.5">
-                          <span className="font-display text-sm font-extrabold text-[#F09A35]">
-                            {prog.number}
-                          </span>
-                          <h4 className="font-display text-base font-bold text-[#2469B5]">
-                            {prog.name}
-                          </h4>
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF4E5] px-2.5 py-0.5 text-[11px] font-semibold text-[#D88420]">
+                    <div key={prog.number} className="py-4">
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="font-display text-xs font-extrabold text-[#F09A35]">
+                          {prog.number}
+                        </span>
+                        <h4 className="font-display text-base font-bold text-[#2469B5]">
+                          {prog.name}
+                        </h4>
+                      </div>
+                      <p className="mt-1 pl-6 text-sm leading-relaxed text-slate-600">
+                        {prog.description}
+                      </p>
+                      <div className="mt-2 pl-6">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF5E8] px-2.5 py-0.5 text-[11px] font-semibold text-[#D88420]">
                           <Clock className="h-3 w-3" aria-hidden="true" />
                           {prog.format} · {prog.duration}
                         </span>
                       </div>
-                      <p className="mt-1.5 pl-6 text-sm text-slate-600">
-                        {prog.description}
-                      </p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Outcomes + Action */}
-              <div className="mt-6 border-t border-slate-100 pt-5">
+              {/* Outcomes + Action Footer */}
+              <div className="border-t border-slate-100 bg-[#FAFBFD] px-6 py-5 sm:px-7">
                 <div className="flex flex-wrap gap-2">
                   {domain.outcomes.map((outcome) => (
                     <span
                       key={outcome}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#E5F1FF]/80 px-3 py-1.5 text-xs font-semibold text-[#1A4E8A]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE8F6] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A4E8A]"
                     >
                       <CheckCircle2
                         className="h-3.5 w-3.5 text-[#F09A35]"

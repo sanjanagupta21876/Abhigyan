@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Award, Building2, CheckCircle2 } from "lucide-react";
 import { MERAPATH_INFO } from "@/data/abhigyanData";
+import { AbhigyanLogo } from "@/components/ui/AbhigyanLogo";
 import {
   AnimatedCounter,
   Reveal,
@@ -14,9 +15,9 @@ export function MeraPathSection() {
   return (
     <section id="merapath" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: MeraPath Identity & Role */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Reveal>
               <div className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#0E7490]">
                 <span
@@ -41,7 +42,7 @@ export function MeraPathSection() {
           </div>
 
           {/* Right Column: Distinct MeraPath Parent Org Card & Flagship Initiatives */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal delay={0.08}>
               <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#0E7490] bg-slate-50/80 p-6 shadow-xs sm:p-7">
                 <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-5">
@@ -141,13 +142,7 @@ export function MeraPathSection() {
         <Reveal delay={0.14} className="mt-8">
           <div className="flex flex-col items-start gap-5 rounded-2xl border border-[#DCE8F6] border-l-4 border-l-[#F09A35] bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:p-7">
             <div className="shrink-0">
-              <Image
-                src="/images/brand/abhigyan-logo-horizontal.png"
-                alt="ABHIGYAN – Learning & Leadership"
-                width={200}
-                height={45}
-                className="h-9 w-auto"
-              />
+              <AbhigyanLogo variant="dark" size="sm" />
             </div>
             <div
               className="hidden h-10 w-px bg-slate-200 sm:block"

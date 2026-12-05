@@ -130,12 +130,15 @@ export function AnimatedCounter({
       return;
     }
 
-    const startValue = value >= 1900 && value <= 2100 ? 1990 : 0;
+    const startValue = value >= 1900 && value <= 2100 ? 1995 : 0;
     const controls = animate(startValue, value, {
-      duration: 1.15,
+      duration: 0.55,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => {
         setAnimatedValue(Math.round(latest));
+      },
+      onComplete: () => {
+        setAnimatedValue(value);
       },
     });
 

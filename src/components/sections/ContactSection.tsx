@@ -13,6 +13,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { CONTACT_AREA_OPTIONS, SITE_CONFIG } from "@/data/abhigyanData";
+import { AbhigyanLogo } from "@/components/ui/AbhigyanLogo";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 
 interface ContactSectionProps {
@@ -137,17 +138,11 @@ export function ContactSection({
     >
       {/* Top Corporate Blue Header Band (matching PDF Page 12) */}
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 lg:px-8 lg:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Left Column: Closing Message, Highlights, Summit Visual & Contact Info */}
-          <div className="lg:col-span-5 text-white">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Left Column: Closing Message, Highlights, Integrated Summit Horizon & Contact Info */}
+          <div className="min-w-0 lg:col-span-5 text-white">
             <Reveal>
-              <Image
-                src="/images/brand/abhigyan-logo-white.png"
-                alt="ABHIGYAN – Learning & Leadership"
-                width={130}
-                height={80}
-                className="h-14 w-auto"
-              />
+              <AbhigyanLogo variant="light" />
 
               <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
                 Let&apos;s Build{" "}
@@ -161,7 +156,7 @@ export function ContactSection({
               </p>
 
               {/* Learn / Lead / Grow */}
-              <div className="mt-7 grid grid-cols-3 gap-3 border-y border-white/20 py-5">
+              <div className="mt-7 grid grid-cols-1 gap-4 border-y border-white/20 py-5 sm:grid-cols-3 sm:gap-3">
                 {HIGHLIGHTS.map((item) => (
                   <div
                     key={item.title}
@@ -175,101 +170,108 @@ export function ContactSection({
                 ))}
               </div>
 
-              {/* Summit Flag Visual */}
-              <div className="mt-7 overflow-hidden rounded-2xl border border-white/20 bg-white/95 p-1.5 shadow-lg">
-                <div className="relative aspect-[904/535] w-full overflow-hidden rounded-xl bg-[#E5F1FF]">
+              {/* Unified Pale-Blue Summit Horizon + Contact Card (seamless blend, no clipart frame) */}
+              <div className="mt-7 overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-b from-[#EDF5FF] via-[#E5F1FF] to-white text-slate-800 shadow-xl">
+                <div
+                  className="relative aspect-[904/460] w-full overflow-hidden"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to bottom, black 68%, transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, black 68%, transparent 100%)",
+                  }}
+                >
                   <Image
                     src="/images/closing-summit.png"
                     alt="Leaders holding a summit flag together against a bright horizon"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
-              </div>
 
-              {/* Configurable Contact Details Box (Page 12) */}
-              <div className="mt-6 rounded-2xl border border-[#DCE8F6] border-t-[3px] border-t-[#F09A35] bg-white p-5 text-slate-800 shadow-md">
-                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2469B5]">
-                  <span
-                    className="h-[2px] w-5 rounded-full bg-[#F09A35]"
-                    aria-hidden="true"
-                  />
-                  <span>Get in Touch</span>
+                <div className="px-6 pb-6 pt-2">
+                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2469B5]">
+                    <span
+                      className="h-[2px] w-5 rounded-full bg-[#F09A35]"
+                      aria-hidden="true"
+                    />
+                    <span>Get in Touch</span>
+                  </div>
+
+                  <dl className="mt-3 divide-y divide-slate-200/80 text-sm">
+                    <div className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <Mail className="h-3.5 w-3.5 text-[#F09A35]" aria-hidden="true" />
+                        Email
+                      </dt>
+                      <dd className="font-semibold text-[#2469B5]">
+                        {SITE_CONFIG.contactEmail ? (
+                          <a
+                            href={`mailto:${SITE_CONFIG.contactEmail}`}
+                            className="hover:underline"
+                          >
+                            {SITE_CONFIG.contactEmail}
+                          </a>
+                        ) : (
+                          <span className="font-mono text-xs text-slate-500">
+                            {SITE_CONFIG.contactPlaceholders.email}
+                          </span>
+                        )}
+                      </dd>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <Phone className="h-3.5 w-3.5 text-[#F09A35]" aria-hidden="true" />
+                        Phone
+                      </dt>
+                      <dd className="font-semibold text-[#2469B5]">
+                        {SITE_CONFIG.contactPhone ? (
+                          <a
+                            href={`tel:${SITE_CONFIG.contactPhone}`}
+                            className="hover:underline"
+                          >
+                            {SITE_CONFIG.contactPhone}
+                          </a>
+                        ) : (
+                          <span className="font-mono text-xs text-slate-500">
+                            {SITE_CONFIG.contactPlaceholders.phone}
+                          </span>
+                        )}
+                      </dd>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <Globe className="h-3.5 w-3.5 text-[#F09A35]" aria-hidden="true" />
+                        Web
+                      </dt>
+                      <dd className="font-semibold text-[#2469B5]">
+                        {SITE_CONFIG.contactWebsite ? (
+                          <a
+                            href={SITE_CONFIG.contactWebsite}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:underline"
+                          >
+                            {SITE_CONFIG.contactWebsite}
+                          </a>
+                        ) : (
+                          <span className="font-mono text-xs text-slate-500">
+                            {SITE_CONFIG.contactPlaceholders.website}
+                          </span>
+                        )}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
-
-                <dl className="mt-3.5 divide-y divide-slate-100 text-sm">
-                  <div className="flex items-center justify-between gap-3 py-2.5">
-                    <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      <Mail className="h-3.5 w-3.5 text-[#F09A35]" aria-hidden="true" />
-                      Email
-                    </dt>
-                    <dd className="font-semibold text-[#2469B5]">
-                      {SITE_CONFIG.contactEmail ? (
-                        <a
-                          href={`mailto:${SITE_CONFIG.contactEmail}`}
-                          className="hover:underline"
-                        >
-                          {SITE_CONFIG.contactEmail}
-                        </a>
-                      ) : (
-                        <span className="font-mono text-xs text-slate-500">
-                          {SITE_CONFIG.contactPlaceholders.email}
-                        </span>
-                      )}
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 py-2.5">
-                    <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      <Phone className="h-3.5 w-3.5 text-[#F09A35]" aria-hidden="true" />
-                      Phone
-                    </dt>
-                    <dd className="font-semibold text-[#2469B5]">
-                      {SITE_CONFIG.contactPhone ? (
-                        <a
-                          href={`tel:${SITE_CONFIG.contactPhone}`}
-                          className="hover:underline"
-                        >
-                          {SITE_CONFIG.contactPhone}
-                        </a>
-                      ) : (
-                        <span className="font-mono text-xs text-slate-500">
-                          {SITE_CONFIG.contactPlaceholders.phone}
-                        </span>
-                      )}
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 py-2.5">
-                    <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      <Globe className="h-3.5 w-3.5 text-[#F09A35]" aria-hidden="true" />
-                      Web
-                    </dt>
-                    <dd className="font-semibold text-[#2469B5]">
-                      {SITE_CONFIG.contactWebsite ? (
-                        <a
-                          href={SITE_CONFIG.contactWebsite}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:underline"
-                        >
-                          {SITE_CONFIG.contactWebsite}
-                        </a>
-                      ) : (
-                        <span className="font-mono text-xs text-slate-500">
-                          {SITE_CONFIG.contactPlaceholders.website}
-                        </span>
-                      )}
-                    </dd>
-                  </div>
-                </dl>
               </div>
             </Reveal>
           </div>
 
           {/* Right Column: Validated Corporate Enquiry Form */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Reveal delay={0.1}>
               <div className="rounded-3xl border border-[#DCE8F6] bg-white p-6 shadow-xl sm:p-8 lg:p-10">
                 <div className="border-b border-slate-100 pb-5">
@@ -543,7 +545,7 @@ export function ContactSection({
                         name="areaOfInterest"
                         value={areaOfInterest}
                         onChange={(e) => onChangeAreaOfInterest(e.target.value)}
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:border-[#2469B5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5F1FF]"
+                        className="mt-1.5 w-full min-w-0 max-w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 focus:border-[#2469B5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E5F1FF]"
                       >
                         {CONTACT_AREA_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>

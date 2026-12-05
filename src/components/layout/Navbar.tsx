@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS } from "@/data/abhigyanData";
+import { AbhigyanLogo } from "@/components/ui/AbhigyanLogo";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -63,17 +63,10 @@ export function Navbar() {
         {/* Left: ABHIGYAN Logo */}
         <a
           href="#home"
-          className="flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2469B5] focus-visible:ring-offset-2 rounded-lg"
+          className="flex shrink-0 items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2469B5] focus-visible:ring-offset-2"
           aria-label="ABHIGYAN – Learning & Leadership Home"
         >
-          <Image
-            src="/images/brand/abhigyan-logo-horizontal.png"
-            alt="ABHIGYAN – Learning & Leadership"
-            width={220}
-            height={50}
-            priority
-            className="h-9 w-auto sm:h-10"
-          />
+          <AbhigyanLogo variant="dark" />
         </a>
 
         {/* Center: Desktop Navigation */}
