@@ -690,6 +690,24 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
     bio: "Enterprise security professional with 16+ years of experience across middleware, cloud and security architecture. Her credentials include Microsoft Azure Architecture and Security certifications, Azure Fundamentals, Azure Administrator Associate and Google Cloud Associate Cloud Engineer, supported by a degree from Birla Institute of Technology, Mesra.",
     image: "/images/team/parul-chaudhary.png",
   },
+  {
+    name: "Dr. K.V. Neel",
+    designation: "Cyber & Digital Forensic Expert",
+    bio: "Known professionally as Dr. Mr. OoPpSs, he is associated with ethical hacking, penetration testing, digital forensics and cyber-intelligence training. His LinkedIn profile lists advanced credentials including CEH, CHFI, ECIH, ECSA, C|HFI, OSCP and OSWP, alongside extensive training work with law-enforcement agencies. Associated with the Government of India.",
+    image: "/images/team/kv-neel.png",
+  },
+  {
+    name: "Dr. Ankur Singh Bist",
+    designation: "Professor and HOD",
+    bio: "Professor and CSE academic at Graphic Era-Hill, Bhimtal, with a Ph.D. in Computer Science & Engineering from Shri Venkateshwara University and an M.Tech from GBPUAT. His research spans artificial intelligence and computer virology. He has received the Young Scientist Award (2016) and AI Medal of Honour (2024), with 100+ research papers reported in scholarly sources.",
+    image: "/images/team/ankur-singh-bist.png",
+  },
+  {
+    name: "Mr. Nitin Pandey",
+    designation: "Global Cybersecurity Researcher & Industry Veteran",
+    bio: "Cybersecurity professional with over 18 years of experience in cybersecurity research, cyber intelligence, digital forensics, OSINT and cybercrime investigations. He has delivered expert workshops and training sessions across India and internationally, working with students, professionals and law-enforcement communities. He has received several international recognitions, including the International Award of Honour (2024) and the Cyber Forensics and Security International Trainer Award (2023). He is also recognized among India's Top 100 Cybersecurity Influencers (CF100 2025).",
+    image: "/images/team/nitin-pandey.png",
+  },
 ];
 
 export const MERAPATH_INFO = {
